@@ -1,9 +1,11 @@
-const result = document.querySelector("#results")
+const result = document.querySelector("#results");
+const buttons = document.querySelectorAll("button");
 let computerScore = 0;
 let humanScore = 0;
+let i = 1;
 
 function getComputerChoice(){
-    let randomChoice = Math.ceil( Math.floor(Math.random() * 10) % 3);
+    let randomChoice = Math.floor(Math.random() * 3);
     
     if(randomChoice === 0)
     return "rock";
@@ -14,116 +16,135 @@ function getComputerChoice(){
     return "scissors";
 }
 
-function getHumanChoice(){
-    let choice = prompt("Enter your Choice (Rock, Paper or Scissors): ", '').toLowerCase();
-
-    while( ! (choice === "rock" || choice === "scissors" || choice === "paper" ) )
-    choice = prompt("Invalid Choice! Enter Your Choice Again (Rock, Paper or Scissors):", '');
-
-    return choice;
-}
-
 function playRound(humanChoice, computerChoice){
-    let winner = document.createElement("p");
+    let msg = document.createElement("p");
+    let score = document.createElement("p");
+    score.style.backgroundColor = "lightgray";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = `You chose ${humanChoice} - Computer chose ${computerChoice}`;
+    result.appendChild(paragraph);
 
     //if draw occurs
     if(humanChoice === computerChoice){
-        winner.textContent = "Draw! Both Choices are Same!";   
-        result.appendChild(winner);
+        msg.textContent = "Draw! Both Choices are Same!"; 
     }
 
     //if human wins
     else if(humanChoice === "rock" && computerChoice === "scissors"){
-        winner.textContent = "You win! Rock beats Scissors!";
-        result.appendChild(winner);
         humanScore++;
+        msg.textContent = "You win! Rock beats Scissors!";
     }
 
     else if(humanChoice === "paper" && computerChoice === "rock"){
-        winner.textContent = "You win! Paper beats Rock!";
-        result.appendChild(winner);
-        humanScore++;
+        humanScore++; 
+        msg.textContent = "You win! Paper beats Rock!";
     }
 
     else if(humanChoice === "scissors" && computerChoice === "paper"){
-        winner.textContent = "You win! Scissors beats Paper!";
-        result.appendChild(winner);
-        humanScore++;
+        humanScore++; 
+        msg.textContent = "You win! Scissors beats Paper!";
     }
 
     //if computer wins
     else if(humanChoice === "rock" && computerChoice === "paper"){
-        winner.textContent = "You lose! Paper beats Rock!";
-        result.appendChild(winner);
         computerScore++;
+        msg.textContent = "You lose! Paper beats Rock!";
     }
 
     else if(humanChoice === "paper" && computerChoice === "scissors"){
-        winner.textContent = "You lose! Scissors beats Paper!";
-        result.appendChild(winner);
         computerScore++;
+        msg.textContent = "You lose! Scissors beats Paper!";
     }
 
     else if(humanChoice === "scissors" && computerChoice === "rock"){
-        winner.textContent = "You lose! Rock beats Scissors!";
-        result.appendChild(winner);
         computerScore++;
+        msg.textContent = "You lose! Rock beats Scissors!";
     }
+
+    score.textContent = `Current Score => You : ${humanScore} | Computer : ${computerScore}`;
+
+    console.log(msg.textContent);
+    result.appendChild(msg);
+    result.appendChild(score);
 }
 
 function validatePlayAgainChoice(){
-    let choice = prompt("Do you want to play again? (Y/N): " , '').toLowerCase();
-    
-    while( !(choice === "y" || choice === "n"))
-    choice = prompt("Invalid Choice! Do you want to play again? (Y/N): ", '');
+    const playAgainSec = document.getElementById("playAgain");
+    const btn1 = document.createElement("button");
+    const btn2 = document.createElement("button");
 
-    if(choice === "y")
-    return true;
+    playAgainSec.style.gap = "20px";
+    playAgainSec.style.fontWeight = "bold";
 
-    return false;
+    btn1.textContent = "Yes";
+    btn2.textContent = "No";
+
+    btn1.style.fontWeight = "bold";
+    btn2.style.fontWeight = "bold";
+
+    btn1.style.padding = "16px 40px 16px 40px";
+    btn2.style.padding = "16px 40px 16px 40px";
+
+    btn1.style.backgroundColor = "green";
+    btn2.style.backgroundColor = "yellow";
+   
+    playAgainSec.textContent = "Do you want to play again?: ";
+    playAgainSec.appendChild(btn1);
+    playAgainSec.appendChild(btn2);
+
+    btn1.addEventListener("click", () =>{
+        humanScore = 0;
+        computerScore = 0;
+        i = 1;
+
+        result.innerHTML = ""; 
+        playAgainSec.innerHTML = "";
+    });
+
+    btn2.addEventListener("click", () => {
+        buttons.forEach( (button) => {
+         button.disabled = true;
+         });
+
+         const finalMsg = document.createElement("p");
+         finalMsg.textContent = "See you Soon! Ggs!";
+         finalMsg.style.fontWeight = "100px";
+
+         playAgainSec.appendChild(finalMsg);
+         return;
+    });
 }
 
 function playGame(){
-
-    for(let i = 0; i < 1; i++){
         computerScore = 0;
         humanScore = 0;
 
-        for(let j = 0; j < 5; j++){
-        const computerChoice = getComputerChoice();
-        console.log(computerChoice);
-        
-        const humanChoice = getHumanChoice();
-        console.log(humanChoice);
-           
-        let heading = document.createElement("p");
-        heading.textContent = `Round ${j + 1} : `;
-        result.appendChild(heading);
+        buttons.forEach( (button) => {
 
-        playRound(humanChoice, computerChoice);
+         button.addEventListener("click" , () => {
+              const computerChoice = getComputerChoice();
+
+              let heading = document.createElement("p"); 
+              heading.textContent = `Round ${i++} : `;
+              result.appendChild(heading);
+
+              playRound(button.textContent.toLowerCase().trim(), computerChoice);
+              
+              if(humanScore === 5 || computerScore === 5){
+                    let finalWinner = document.createElement("p");
+                    if(humanScore === 5)
+                    finalWinner.textContent = `You Win the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
+                    
+                    else if(computerScore === 5)
+                    finalWinner.textContent = `You Lose the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
+
+                    result.appendChild(finalWinner);
+
+                    validatePlayAgainChoice();
+                    }
+                }) 
+            });
         }
 
-        let finalWinner = document.createElement("p");
-        if(humanScore > computerScore)
-        finalWinner.textContent = `You Win the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
-        
-        else if(computerScore > humanScore)
-        finalWinner.textContent = `You Lose the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
-        
-        else
-        finalWinner.textContent = `The Game is a Draw! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
-
-        result.appendChild(finalWinner);
-
-        let playAgainChoice = validatePlayAgainChoice();
-        
-        if(playAgainChoice){
-            let playAgainHeading = document.createElement("p");
-            playAgainHeading.textContent = "---------------------------------Let's Play Again!----------------------------------------------"; 
-            result.appendChild(playAgainHeading);
-            i--;
-            }
-        }
-    }
-
-setTimeout(playGame, 0);
+playGame();
