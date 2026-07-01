@@ -8,17 +8,35 @@
 </head>
 
 <body>
-    <h1> Let's Play Rock, Paper, Scissors! </h1>
 
-    <span id = "btns">
-        <button id = "rock"> Rock </button>
-        <button id = "paper"> Paper </button>
-        <button id = "scissors"> Scissors </button>
-    </span>
+    <div id = "container">
+        <h1> Let's Play Rock, Paper, Scissors! </h1>
 
-    <div id = "results"></div>
-    
-    <div id = "playAgain"></div>
+        <div id = "instructions">
+
+            <h2> Enter Your Selection : </h2>
+            <span id = "btns">
+                <button id = "rock"> Rock </button>
+                <button id = "paper"> Paper </button>
+                <button id = "scissors"> Scissors </button>
+            </span>
+
+        </div>
+
+        <div id = "results">
+
+            <div id = "scores">
+                <p id = "humanScore" > Your Score : 0 </p>
+                <p id = "computerScore" > Computer Score : 0 </p>
+             </div>
+
+             <span id = "resultMsg"></span>
+
+             <div id = "finalResult"></div>
+        </div>
+        
+    </div>
+
     <script src = "./script.js"></script>
 </body>
 

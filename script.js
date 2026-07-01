@@ -1,8 +1,11 @@
+const container = document.querySelector("#container");
 const result = document.querySelector("#results");
 const buttons = document.querySelectorAll("button");
-let computerScore = 0;
-let humanScore = 0;
-let i = 1;
+const resultMsg = document.querySelector("#resultMsg");
+let humanScore = document.querySelector("#humanScore");
+let computerScore = document.querySelector("#computerScore");
+let hS = 0;
+let cS = 0;
 
 function getComputerChoice(){
     let randomChoice = Math.floor(Math.random() * 3);
@@ -18,12 +21,6 @@ function getComputerChoice(){
 
 function playRound(humanChoice, computerChoice){
     let msg = document.createElement("p");
-    let score = document.createElement("p");
-    score.style.backgroundColor = "lightgray";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = `You chose ${humanChoice} - Computer chose ${computerChoice}`;
-    result.appendChild(paragraph);
 
     //if draw occurs
     if(humanChoice === computerChoice){
@@ -32,114 +29,107 @@ function playRound(humanChoice, computerChoice){
 
     //if human wins
     else if(humanChoice === "rock" && computerChoice === "scissors"){
-        humanScore++;
+        hS++;
         msg.textContent = "You win! Rock beats Scissors!";
     }
 
     else if(humanChoice === "paper" && computerChoice === "rock"){
-        humanScore++; 
+        hS++; 
         msg.textContent = "You win! Paper beats Rock!";
     }
 
     else if(humanChoice === "scissors" && computerChoice === "paper"){
-        humanScore++; 
+        hS++; 
         msg.textContent = "You win! Scissors beats Paper!";
     }
 
     //if computer wins
     else if(humanChoice === "rock" && computerChoice === "paper"){
-        computerScore++;
+        cS++;
         msg.textContent = "You lose! Paper beats Rock!";
     }
 
     else if(humanChoice === "paper" && computerChoice === "scissors"){
-        computerScore++;
+        cS++;
         msg.textContent = "You lose! Scissors beats Paper!";
     }
 
     else if(humanChoice === "scissors" && computerChoice === "rock"){
-        computerScore++;
+        cS++;
         msg.textContent = "You lose! Rock beats Scissors!";
     }
 
-    score.textContent = `Current Score => You : ${humanScore} | Computer : ${computerScore}`;
+    humanScore.textContent = `Your Score : ${hS}`;
+    computerScore.textContent = `Computer Score : ${cS}`;
 
-    console.log(msg.textContent);
-    result.appendChild(msg);
-    result.appendChild(score);
+    resultMsg.textContent = msg.textContent;
+    resultMsg.style.fontWeight = "bold";
+    resultMsg.style.fontSize = "20px";
+    resultMsg.style.backgroundColor = "lightblue";
 }
 
 function validatePlayAgainChoice(){
-    const playAgainSec = document.getElementById("playAgain");
-    const btn1 = document.createElement("button");
-    const btn2 = document.createElement("button");
+    const playAgain = document.createElement("button");
+    container.appendChild(playAgain);
 
-    playAgainSec.style.gap = "20px";
-    playAgainSec.style.fontWeight = "bold";
+    playAgain.style.gap = "20px";
+    playAgain.style.fontWeight = "bold";
 
-    btn1.textContent = "Yes";
-    btn2.textContent = "No";
+    playAgain.style.width = "135px";
+    playAgain.style.height = "56px";
 
-    btn1.style.fontWeight = "bold";
-    btn2.style.fontWeight = "bold";
+    playAgain.style.marginLeft = "auto";
+    playAgain.style.marginRight = "auto";
 
-    btn1.style.padding = "16px 40px 16px 40px";
-    btn2.style.padding = "16px 40px 16px 40px";
+    playAgain.style.backgroundColor = "lightgray"
+    playAgain.textContent = "Play Again";
 
-    btn1.style.backgroundColor = "green";
-    btn2.style.backgroundColor = "yellow";
-   
-    playAgainSec.textContent = "Do you want to play again?: ";
-    playAgainSec.appendChild(btn1);
-    playAgainSec.appendChild(btn2);
-
-    btn1.addEventListener("click", () =>{
-        humanScore = 0;
-        computerScore = 0;
-        i = 1;
-
-        result.innerHTML = ""; 
-        playAgainSec.innerHTML = "";
-    });
-
-    btn2.addEventListener("click", () => {
+    playAgain.addEventListener("click", () =>{
+        hS = 0;
+        cS = 0;
+        
         buttons.forEach( (button) => {
-         button.disabled = true;
-         });
+           button.disabled = false;
+        })
 
-         const finalMsg = document.createElement("p");
-         finalMsg.textContent = "See you Soon! Ggs!";
-         finalMsg.style.fontWeight = "100px";
+        humanScore.textContent = "Your Score : 0";
+        computerScore.textContent = "Computer Score : 0";
+        resultMsg.innerHTML = "";
+        finalResult.innerHTML = "";
 
-         playAgainSec.appendChild(finalMsg);
-         return;
+        container.removeChild(playAgain);
     });
 }
 
 function playGame(){
-        computerScore = 0;
-        humanScore = 0;
+        hS = 0;
+        cS = 0;
+
+        humanScore.textContent = "Your Score : 0";
+        computerScore.textContent = "Computer Score : 0";
 
         buttons.forEach( (button) => {
 
          button.addEventListener("click" , () => {
               const computerChoice = getComputerChoice();
-
-              let heading = document.createElement("p"); 
-              heading.textContent = `Round ${i++} : `;
-              result.appendChild(heading);
-
               playRound(button.textContent.toLowerCase().trim(), computerChoice);
               
-              if(humanScore === 5 || computerScore === 5){
+              if(hS === 5 || cS === 5){
+                    const finalResult = document.querySelector("#finalResult");
                     let finalWinner = document.createElement("p");
-                    if(humanScore === 5)
-                    finalWinner.textContent = `You Win the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
+                    if(hS === 5)
+                    finalWinner.textContent = `You Win the Game!`;
                     
-                    else if(computerScore === 5)
-                    finalWinner.textContent = `You Lose the Game! Final Score => You : ${humanScore} | Computer : ${computerScore}`;
+                    else if(cS === 5)
+                    finalWinner.textContent = `You Lose the Game!`;
+                    
+                    finalResult.appendChild(finalWinner);
+                    finalResult.style.fontWeight = "bold";
+                    finalResult.style.fontSize = "30px";
 
-                    result.appendChild(finalWinner);
+                    buttons.forEach( (button) => {
+                        button.disabled = true;
+                    })
 
                     validatePlayAgainChoice();
                     }
